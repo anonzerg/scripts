@@ -26,7 +26,8 @@
 # existing file, no change is made, and both files are left as-is.
 
 
-import os, sys
+import os
+import sys
 
 
 CHARS_MAP = {
@@ -57,7 +58,7 @@ def sanitise(dp):
         if l != rl:
             rlp = os.path.join(dp, rl)
             if os.path.exists(rlp):
-                sys.stderr.write("Can't rename %s to %s: latter exists." % (lp, rlp))
+                sys.stderr.write(f"Can't rename {lp} to {rlp}: latter exists.")
             else:
                 os.renames(lp, rlp)
                 l = rl
@@ -66,4 +67,18 @@ def sanitise(dp):
         if os.path.isdir(lp):
             sanitise(lp)
 
-sanitise(sys.argv[1])
+def main():
+    if len(sys.argv) != 2:
+        print(f"usage: {sys.argv[0]} <path>")
+        sys.exit(1)
+
+    sanitise(sys.argv[1])
+
+    return
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt as e:
+        print("interrupted by user!")
+        sys.exit(1)

@@ -22,8 +22,9 @@
 
 import sys
 from pathlib import Path
+from typing import Optional, Union
 
-def clean_bytecode(path):
+def clean_bytecode(path: Union[str, Path]) -> None:
     '''remove .pyc files and __pycache__ directorie.'''
 
     path = Path(path) 
@@ -36,20 +37,22 @@ def clean_bytecode(path):
                 pycache_dir.rmdir()
             except OSError:
                 pass
+
+    return None
     
 
-def main():
+def main() -> None:
     if len(sys.argv) != 2:
         print(f'usage: {sys.argv[0]} <path>')
         sys.exit(1)
     
     clean_bytecode(sys.argv[1])
 
-    return
+    return None
 
 if __name__ == '__main__':
     try:
         main()
-    except KeyboardInterrupt as e:
+    except KeyboardInterrupt:
         print('interrupted by user!')
         sys.exit(1)

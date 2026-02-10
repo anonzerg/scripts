@@ -1,4 +1,4 @@
-#! /usr/bin/env python3
+#!/usr/bin/env python3
 
 # Copyright (c) 2025 anonzerg <anonzerg@proton.me>
 # 
@@ -22,16 +22,15 @@
 
 import sys
 from pathlib import Path
-from typing import Optional, Union
 
-def clean_bytecode(path: Union[str, Path]) -> None:
+def clean_bytecode(path: str | Path) -> None:
     '''remove .pyc files and __pycache__ directorie.'''
 
     path = Path(path) 
     
     if path.is_dir():
-        for pycache_dir in path.rglob('__pycache__'):
-            for pyc_file in pycache_dir.glob('*.pyc'):
+        for pycache_dir in path.rglob('__pycache__', case_sensitive=False):
+            for pyc_file in pycache_dir.glob('*.pyc', case_sensitive=False):
                 pyc_file.unlink()
             try:
                 pycache_dir.rmdir()
@@ -43,7 +42,7 @@ def clean_bytecode(path: Union[str, Path]) -> None:
 
 def main() -> None:
     if len(sys.argv) != 2:
-        print(f'usage: {sys.argv[0]} <path>')
+        print(f'usage: pyclean <path>')
         sys.exit(1)
     
     clean_bytecode(sys.argv[1])
@@ -54,5 +53,5 @@ if __name__ == '__main__':
     try:
         main()
     except KeyboardInterrupt:
-        print('interrupted by user!')
+        print('exit signal received.')
         sys.exit(1)
